@@ -337,3 +337,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.tm-preview-note { margin: 16px clamp(16px, 3vw, 44px) 0; padding: 10px 14px; border: 1px solid #d5b669; color: #3f3414; background: #fff8dd; font: 500 .7rem/1.45 "JetBrains Mono", monospace; letter-spacing: .02em; }
+.tm-preview-account { display: grid; gap: 6px; padding: 14px 16px; border-top: 1px solid rgb(248 245 217 / 20%); color: var(--tm-cream); font: 600 .65rem/1.4 "JetBrains Mono", monospace; letter-spacing: .06em; }
+.tm-preview-account small { color: rgb(248 245 217 / 70%); font: 400 .68rem/1.45 Inter, sans-serif; letter-spacing: 0; }

@@ -552,6 +552,7 @@ function OverviewDashboard({
   summary,
   backendError,
   sseConnected,
+  preview,
   isLoading,
   onRefresh,
   onNavigate,
@@ -579,7 +580,9 @@ function OverviewDashboard({
               }`}
             />
             <span className="font-bold text-[#132a2c]">
-              {backendError
+              {preview
+                ? 'Local Design Preview · No Session'
+                : backendError
                 ? 'Backend Request Failed'
                 : 'Spring Boot Backend Connected'}
             </span>
@@ -593,7 +596,9 @@ function OverviewDashboard({
           >
             <Eye className="h-3 w-3" />
             <span>
-              {sseConnected
+              {preview
+                ? 'Live stream disabled in preview'
+                : sseConnected
                 ? 'WatchService SSE Live'
                 : 'WatchService Standby'}
             </span>
@@ -602,7 +607,7 @@ function OverviewDashboard({
 
         <MagneticButton
           onClick={onRefresh}
-          disabled={isLoading}
+          disabled={isLoading || preview}
           className="clay-button inline-flex items-center px-4 py-2 rounded-2xl text-sm font-bold text-[#132a2c] disabled:opacity-50"
           innerClassName="inline-flex items-center gap-1.5"
         >
@@ -904,12 +909,15 @@ function OverviewDashboard({
 
 export default function App() {
   const { user, token, isAuthenticated, logout } = useAuth()
+  const isDesignPreview =
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'overview'
   const [activeTab, setActiveTab] = useState('overview')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [summary, setSummary] = useState(EMPTY_SUMMARY)
   const [backendError, setBackendError] = useState(null)
   const [sseConnected, setSseConnected] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => !isDesignPreview)
 
   const handleRefresh = useCallback(async () => {
     if (!isAuthenticated) return
@@ -1002,7 +1010,7 @@ export default function App() {
     }
   }, [isAuthenticated, token, handleRefresh])
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !isDesignPreview) {
     return <LoginView />
   }
 
@@ -1103,38 +1111,44 @@ export default function App() {
         </nav>
 
         {/* Tenant Organization & User Profile Footer */}
-        <div className="px-4 py-4 border-t border-white/20 space-y-3 bg-[#578c8f]/45">
-          <div className="flex items-center gap-2 text-xs font-bold text-white">
-            <Building2 className="h-3.5 w-3.5 shrink-0 text-[#e6f2f3]" />
-            <span className="truncate">{user?.orgName || 'Organization'}</span>
+        {isDesignPreview ? (
+          <div className="tm-preview-account">
+            <span>LOCAL DESIGN PREVIEW</span>
+            <small>Sign-in is not required to inspect this screen.</small>
           </div>
+        ) : (
+          <div className="px-4 py-4 border-t border-white/20 space-y-3 bg-[#578c8f]/45">
+            <div className="flex items-center gap-2 text-xs font-bold text-white">
+              <Building2 className="h-3.5 w-3.5 shrink-0 text-[#e6f2f3]" />
+              <span className="truncate">{user?.orgName || 'Organization'}</span>
+            </div>
 
-          <div className="space-y-1">
-            <p className="text-xs font-bold text-white truncate">
-              {user?.fullName}
-            </p>
-            <p className="text-[11px] font-mono text-[#e6f2f3] truncate">
-              {user?.email}
-            </p>
-          </div>
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-white truncate">{user?.fullName}</p>
+              <p className="text-[11px] font-mono text-[#e6f2f3] truncate">{user?.email}</p>
+            </div>
 
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <StatusBadge status={user?.role} />
-            <button
-              type="button"
-              onClick={logout}
-              title="Sign out"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/18 hover:bg-white/28 border border-white/35 px-2.5 py-1.5 text-xs font-bold text-white transition-all"
-            >
-              <LogOut className="h-3.5 w-3.5 stroke-[1.75]" />
-              <span>Logout</span>
-            </button>
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <StatusBadge status={user?.role} />
+              <button
+                type="button"
+                onClick={logout}
+                title="Sign out"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/18 hover:bg-white/28 border border-white/35 px-2.5 py-1.5 text-xs font-bold text-white transition-all"
+              >
+                <LogOut className="h-3.5 w-3.5 stroke-[1.75]" />
+                <span>Logout</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </aside>
 
       {/* Main Content Area */}
       <main className="flex-1 md:pl-64 min-h-screen">
+        {isDesignPreview && (
+          <div className="tm-preview-note" role="status">Local design preview · live session and backend data are not connected</div>
+        )}
         <div key={activeTab} className="tm-page-content max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12 py-7 sm:py-9 space-y-6">
           <header className={`tm-page-header flex items-start justify-between gap-4${activeTab === 'overview' ? ' tm-overview-page-header' : ''}`}>
             {activeTab === 'overview' && <LiquidStripeHero />}
@@ -1162,6 +1176,7 @@ export default function App() {
               backendError={backendError}
               sseConnected={sseConnected}
               isLoading={isLoading}
+              preview={isDesignPreview}
               onRefresh={handleRefresh}
               onNavigate={setActiveTab}
             />
