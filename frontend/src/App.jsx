@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Activity,
   AlertTriangle,
+  BarChart3,
   Box,
   Building2,
   CheckCircle2,
@@ -31,6 +32,7 @@ import DatasetIntegrityView from './views/DatasetIntegrityView'
 import IncidentManagementView from './views/IncidentManagementView'
 import InferenceExplorerView from './views/InferenceExplorerView'
 import LoginView from './views/LoginView'
+import InsightsView from './views/InsightsView'
 import ModelRegistryView from './views/ModelRegistryView'
 
 const NAV_TABS = [
@@ -40,6 +42,14 @@ const NAV_TABS = [
     icon: Activity,
     subtitle:
       'Central telemetry across registered datasets, RSA-signed AI models, WatchService file monitors, and incidents.',
+    status: 'HEALTHY',
+  },
+  {
+    id: 'insights',
+    label: 'Insights',
+    icon: BarChart3,
+    subtitle:
+      'Explore inference drift, compare model versions, track incident trends, and inspect dataset changes.',
     status: 'HEALTHY',
   },
   {
@@ -1231,6 +1241,10 @@ export default function App() {
               onRefresh={handleRefresh}
               onNavigate={setActiveTab}
             />
+          )}
+
+          {activeTab === 'insights' && (
+            <InsightsView summary={summary} preview={isDesignPreview} />
           )}
 
           {activeTab === 'datasets' && (

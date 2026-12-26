@@ -569,3 +569,4 @@
 .tm-shell .tm-rail .tm-nav-link[aria-current='page'] { background: #1c2d58 !important; color: var(--tm-cream) !important; }
 .tm-shell .tm-overview-status > div:first-child,
 .tm-shell .tm-overview-status > div:first-child * { color: var(--tm-cream) !important; }
+.tm-shell .tm-page-header:not(.tm-overview-page-header)::before { color: var(--tm-navy) !important; }
