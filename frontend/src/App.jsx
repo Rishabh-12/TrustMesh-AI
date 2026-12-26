@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Activity,
   AlertTriangle,
@@ -97,6 +97,128 @@ const EMPTY_SUMMARY = {
     modelSignatureCoverage: 0,
     inferenceBaselineStability: 0,
   },
+}
+
+const HERO_STRIPES = [
+  'M18 44h252v13H18z M270 44h34v7h-34z',
+  'M62 72h318v10H62z M380 72h25v6h-25z',
+  'M0 99h214v12H0z M214 99h42v7h-42z',
+  'M104 128h292v14H104z M396 128h46v8h-46z',
+  'M28 158h344v11H28z M372 158h31v7h-31z',
+  'M78 187h250v13H78z M328 187h55v8h-55z',
+  'M8 216h310v10H8z M318 216h38v6h-38z',
+  'M50 245h332v14H50z M382 245h29v8h-29z',
+  'M102 274h250v11H102z M352 274h43v7h-43z',
+]
+
+function LiquidStripeHero() {
+  const hostRef = useRef(null)
+  const pathRef = useRef(null)
+  const fillRef = useRef(null)
+
+  useEffect(() => {
+    const host = hostRef.current
+    const liquidPath = pathRef.current
+    const liquidFill = fillRef.current
+    if (!host || !liquidPath || !liquidFill) return undefined
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const point = { x: 306, y: 160 }
+    const target = { x: 306, y: 160 }
+    const velocity = { x: 0, y: 0 }
+    let inside = false
+    let visible = true
+    let presence = 0
+    let frame = 0
+    let last = 0
+
+    const buildOrganicPath = (x, y, vx, vy, presence, time) => {
+      const speed = Math.min(Math.hypot(vx, vy), 28)
+      const angle = Math.atan2(vy, vx)
+      const rx = (82 + speed * 1.15) * presence
+      const ry = (62 + speed * 0.28) * presence
+      const stretchX = Math.cos(angle) * speed * 1.3
+      const stretchY = Math.sin(angle) * speed * 1.3
+      const points = []
+      const count = 36
+      for (let index = 0; index < count; index += 1) {
+        const theta = (index / count) * Math.PI * 2
+        const lobes = 1 + 0.13 * Math.sin(theta * 3 + x * 0.012 + time * 0.00045) + 0.055 * Math.cos(theta * 5 - y * 0.01 - time * 0.0003)
+        const px = x + Math.cos(theta) * rx * lobes - stretchX * Math.max(0, -Math.cos(theta - angle))
+        const py = y + Math.sin(theta) * ry * lobes - stretchY * Math.max(0, -Math.cos(theta - angle))
+        points.push([Math.max(0, Math.min(600, px)), Math.max(0, Math.min(320, py))])
+      }
+      const mids = points.map((value, index) => {
+        const next = points[(index + 1) % points.length]
+        return [(value[0] + next[0]) / 2, (value[1] + next[1]) / 2]
+      })
+      return `M${mids[mids.length - 1][0].toFixed(1)} ${mids[mids.length - 1][1].toFixed(1)} ` +
+        points.map(([px, py], index) => `Q${px.toFixed(1)} ${py.toFixed(1)} ${mids[index][0].toFixed(1)} ${mids[index][1].toFixed(1)}`).join(' ') + 'Z'
+    }
+
+    const render = (time) => {
+      if (!visible) { frame = 0; return }
+      const elapsed = Math.min((time - (last || time)) / 16.67, 2)
+      last = time
+      const previousX = point.x
+      const previousY = point.y
+      const ease = reducedMotion ? 1 : 0.115 * elapsed
+      point.x += (target.x - point.x) * ease
+      point.y += (target.y - point.y) * ease
+      velocity.x = (point.x - previousX) * 0.68 + velocity.x * 0.32
+      velocity.y = (point.y - previousY) * 0.68 + velocity.y * 0.32
+      presence += ((inside ? 1 : 0) - presence) * Math.min(1, 0.09 * elapsed)
+      liquidPath.setAttribute('d', buildOrganicPath(point.x, point.y, velocity.x, velocity.y, presence, time))
+      liquidFill.setAttribute('opacity', String(presence))
+      const settled = Math.abs(target.x - point.x) + Math.abs(target.y - point.y) < 0.12 && Math.hypot(velocity.x, velocity.y) < 0.12
+      if ((!reducedMotion && inside) || !settled || Number(liquidFill.getAttribute('opacity')) > 0.01) frame = window.requestAnimationFrame(render)
+      else frame = 0
+    }
+
+    const schedule = () => { if (!frame && visible) frame = window.requestAnimationFrame(render) }
+    const locate = (event) => {
+      const bounds = host.getBoundingClientRect()
+      target.x = Math.max(0, Math.min(600, ((event.clientX - bounds.left) / bounds.width) * 600))
+      target.y = Math.max(0, Math.min(320, ((event.clientY - bounds.top) / bounds.height) * 320))
+    }
+    const onEnter = (event) => { inside = true; locate(event); schedule() }
+    const onMove = (event) => { inside = true; locate(event); schedule() }
+    const onLeave = () => { inside = false; schedule() }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && inside) schedule()
+      else if (!visible && frame) { cancelAnimationFrame(frame); frame = 0 }
+    }, { threshold: 0 })
+    observer.observe(host)
+    host.addEventListener('pointerenter', onEnter)
+    host.addEventListener('pointermove', onMove)
+    host.addEventListener('pointerleave', onLeave)
+
+    return () => {
+      observer.disconnect()
+      host.removeEventListener('pointerenter', onEnter)
+      host.removeEventListener('pointermove', onMove)
+      host.removeEventListener('pointerleave', onLeave)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return (
+    <div className="tm-liquid-hero" ref={hostRef} aria-hidden="true">
+      <svg viewBox="0 0 600 320" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <clipPath id="tm-liquid-shape"><path ref={pathRef} d="M0 0h0v0H0z" /></clipPath>
+        </defs>
+        <g className="tm-hero-stripes" fill="#fff7d8">
+          {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
+        </g>
+        <g ref={fillRef} className="tm-liquid-stripes" fill="#ff604c" clipPath="url(#tm-liquid-shape)" opacity="0">
+          {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
+        </g>
+        <use href="#tm-liquid-shape" fill="none" />
+      </svg>
+    </div>
+  )
 }
 
 function toNumber(value, fallback = 0) {
@@ -1024,7 +1146,8 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 md:pl-64 min-h-screen">
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12 py-7 sm:py-9 space-y-6">
-          <header className="tm-page-header flex items-start justify-between gap-4">
+          <header className={`tm-page-header flex items-start justify-between gap-4${activeTab === 'overview' ? ' tm-overview-page-header' : ''}`}>
+            {activeTab === 'overview' && <LiquidStripeHero />}
             <div>
               <h4 className="font-heading font-bold tracking-tight text-[#132a2c]">
                 {currentTab.label}
