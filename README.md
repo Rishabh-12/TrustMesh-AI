@@ -1,6 +1,6 @@
 # TrustMesh AI
 
-Multi-tenant cryptographic AI provenance, photo/dataset integrity, model approval governance, and AI Helper monitoring platform.
+AI-powered dataset, model, and inference integrity assurance platform. It includes a React/Vite frontend, Java Spring Boot API, and Python FastAPI AI agent.
 
 ## Project Structure
 
@@ -8,7 +8,7 @@ Multi-tenant cryptographic AI provenance, photo/dataset integrity, model approva
 trustmesh-ai/
 ├── agent-service/ # Python FastAPI + Google Gen AI SDK Copilot & Guardrail (.env)
 ├── backend/       # Java 21 + Spring Boot 4.2.0 REST API, JWT Auth & RBAC (port 8080)
-├── frontend/      # React + Vite + Tailwind CSS frosted glass & clay UI (port 5173)
+├── frontend/      # React + Vite + Tailwind CSS editorial UI (port 5173)
 ├── database/      # Persistent H2 (PostgreSQL mode) storage & schema.sql
 ├── test-samples/  # Real PNG image batches & .onnx binaries for manual UI testing
 ├── node_modules/  # Kept outside frontend/ and ignored by .gitignore
@@ -56,3 +56,21 @@ cd backend && ./mvnw test
 # Frontend production build & lint
 cd frontend && npm run build && npm run lint
 ```
+
+## Local development
+
+# TRUSTMESH AI
+
+AI-powered data, model, and inference integrity assurance platform.
+
+The repository contains the React/Vite frontend, Java Spring Boot backend, and Python FastAPI AI agent.
+
+## Local development
+
+- Frontend: `cd frontend && npm install && npm start` (http://localhost:5173)
+- Backend: `npm run backend` from the repository root (http://localhost:8080)
+- AI agent: `npm run agent` from the repository root (http://127.0.0.1:8000)
+
+Use the `.env.example` files for local configuration. Never commit real API keys, credentials, private datasets, or production secrets.
+
+Use the .env.example files for local configuration. Never commit real API keys, credentials, private datasets, or production secrets.
