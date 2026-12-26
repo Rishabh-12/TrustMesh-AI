@@ -240,7 +240,7 @@ export default function AgentCopilotDrawer({
           <aside
             role="dialog"
             aria-label="TRUSTMESH Sentinel AI Copilot"
-            className="relative z-10 w-full max-w-lg h-full bg-[#e4eff0]/95 backdrop-blur-2xl border-l border-white/75 shadow-[-12px_0_40px_-10px_rgba(35,68,70,0.22)] flex flex-col"
+            className="tm-copilot-panel relative z-10 w-full max-w-lg h-full bg-[#e4eff0]/95 backdrop-blur-2xl border-l border-white/75 shadow-[-12px_0_40px_-10px_rgba(35,68,70,0.22)] flex flex-col"
           >
             {/* Header */}
             <div className="px-5 py-4 bg-[#659da0] text-white border-b border-white/25 flex items-center justify-between gap-3">

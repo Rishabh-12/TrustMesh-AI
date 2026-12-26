@@ -43,10 +43,10 @@ export default function LoginView() {
   }
 
   return (
-    <div className="min-h-screen bg-[#e4eff0] text-[#132a2c] flex items-center justify-center px-4 py-10">
+    <div className="tm-auth-shell min-h-screen bg-[#e4eff0] text-[#132a2c] flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-6 items-stretch">
         {/* Left Brand & Multi-Tenant Overview Rail */}
-        <div className="rounded-2xl bg-[#659da0] border border-white/35 shadow-[0_14px_32px_-8px_rgba(35,68,70,0.28)] p-7 flex flex-col justify-between text-white">
+        <div className="tm-auth-brand rounded-2xl bg-[#659da0] border border-white/35 shadow-[0_14px_32px_-8px_rgba(35,68,70,0.28)] p-7 flex flex-col justify-between text-white">
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 border border-white/40 text-white">

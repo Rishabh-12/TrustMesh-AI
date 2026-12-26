@@ -435,7 +435,14 @@ function OverviewDashboard({
   const kpiSpring = { bounce: 0.1 }
 
   return (
-    <div className="overview-dashboard space-y-6">
+    <div
+      className="overview-dashboard space-y-6"
+      onPointerMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--cursor-x', `${event.clientX - bounds.left}px`)
+        event.currentTarget.style.setProperty('--cursor-y', `${event.clientY - bounds.top}px`)
+      }}
+    >
       {/* Live Backend & WatchService Stream Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#24484b]">
         <div className="flex flex-wrap items-center gap-3">
@@ -1016,8 +1023,8 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 md:pl-64 min-h-screen">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-          <header className="flex items-start justify-between gap-4">
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12 py-7 sm:py-9 space-y-6">
+          <header className="tm-page-header flex items-start justify-between gap-4">
             <div>
               <h4 className="font-heading font-bold tracking-tight text-[#132a2c]">
                 {currentTab.label}
