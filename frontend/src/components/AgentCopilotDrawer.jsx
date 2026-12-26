@@ -211,9 +211,10 @@ export default function AgentCopilotDrawer({
     <>
       {/* Floating Copilot Trigger Button */}
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 z-40">
+        <div className="tm-copilot-trigger fixed bottom-6 right-6 z-40">
           <MagneticButton
             onClick={() => setIsOpen(true)}
+            aria-label="Ask AI Copilot"
             className="clay-pill inline-flex items-center gap-2.5 rounded-2xl bg-[#1D6B52] hover:bg-[#175742] border border-[#7EC5AF]/60 px-4 py-3 text-sm font-bold text-white shadow-[0_14px_28px_-6px_rgba(19,42,44,0.32)] transition-all"
           >
             <Bot className="h-4 w-4 stroke-[2]" />

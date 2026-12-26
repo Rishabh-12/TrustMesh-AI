@@ -233,9 +233,6 @@ export default function LoginView() {
             </form>
           </div>
 
-          <p className="mt-6 text-xs text-[#24484b] text-center font-mono">
-            Demo password: <span className="font-bold text-[#132a2c]">Password123!</span>
-          </p>
         </div>
       </div>
     </div>

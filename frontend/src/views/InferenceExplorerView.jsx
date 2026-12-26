@@ -494,7 +494,7 @@ export default function InferenceExplorerView() {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="tm-module-view space-y-6">
       {/* Top Bar: Filter Pills + Simulate Action */}
       <div className="clay-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4">
         <div className="flex flex-wrap items-center gap-2">

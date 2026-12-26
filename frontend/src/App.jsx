@@ -100,16 +100,19 @@ const EMPTY_SUMMARY = {
 }
 
 const HERO_STRIPES = [
-  'M18 44h252v13H18z M270 44h34v7h-34z',
-  'M62 72h318v10H62z M380 72h25v6h-25z',
-  'M0 99h214v12H0z M214 99h42v7h-42z',
-  'M104 128h292v14H104z M396 128h46v8h-46z',
-  'M28 158h344v11H28z M372 158h31v7h-31z',
-  'M78 187h250v13H78z M328 187h55v8h-55z',
-  'M8 216h310v10H8z M318 216h38v6h-38z',
-  'M50 245h332v14H50z M382 245h29v8h-29z',
-  'M102 274h250v11H102z M352 274h43v7h-43z',
-]
+  [36, 0, 350, 600, -4, 12],
+  [62, 54, 292, 566, 4, 10],
+  [88, 0, 414, 600, -3, 13],
+  [114, 98, 360, 592, 4, 11],
+  [140, 34, 402, 568, -4, 13],
+  [166, 0, 272, 600, 3, 10],
+  [192, 112, 350, 582, -3, 12],
+  [218, 28, 425, 600, 4, 11],
+  [244, 72, 304, 558, -4, 13],
+  [270, 0, 384, 600, 3, 10],
+].map(([y, start, step, end, offset, thickness]) =>
+  `M${start} ${y} H${step} V${y + offset} H${end} V${y + offset + thickness} H${step} V${y + thickness} H${start} Z`
+)
 
 function LiquidStripeHero() {
   const hostRef = useRef(null)
@@ -135,17 +138,17 @@ function LiquidStripeHero() {
     const buildOrganicPath = (x, y, vx, vy, presence, time) => {
       const speed = Math.min(Math.hypot(vx, vy), 28)
       const angle = Math.atan2(vy, vx)
-      const rx = (82 + speed * 1.15) * presence
-      const ry = (62 + speed * 0.28) * presence
-      const stretchX = Math.cos(angle) * speed * 1.3
-      const stretchY = Math.sin(angle) * speed * 1.3
+      const rx = (74 + speed * 0.72) * presence
+      const ry = (55 + speed * 0.24) * presence
+      const tailLength = Math.min(speed * 7.5, 210) * presence
       const points = []
       const count = 36
       for (let index = 0; index < count; index += 1) {
         const theta = (index / count) * Math.PI * 2
-        const lobes = 1 + 0.13 * Math.sin(theta * 3 + x * 0.012 + time * 0.00045) + 0.055 * Math.cos(theta * 5 - y * 0.01 - time * 0.0003)
-        const px = x + Math.cos(theta) * rx * lobes - stretchX * Math.max(0, -Math.cos(theta - angle))
-        const py = y + Math.sin(theta) * ry * lobes - stretchY * Math.max(0, -Math.cos(theta - angle))
+        const lobes = 1 + 0.2 * Math.sin(theta * 3 + x * 0.012 + time * 0.00045) + 0.075 * Math.cos(theta * 5 - y * 0.01 - time * 0.0003)
+        const trailing = Math.pow(Math.max(0, -Math.cos(theta - angle)), 1.7)
+        const px = x + Math.cos(theta) * rx * lobes - Math.cos(angle) * tailLength * trailing
+        const py = y + Math.sin(theta) * ry * lobes - Math.sin(angle) * tailLength * trailing
         points.push([Math.max(0, Math.min(600, px)), Math.max(0, Math.min(320, py))])
       }
       const mids = points.map((value, index) => {
@@ -209,10 +212,10 @@ function LiquidStripeHero() {
         <defs>
           <clipPath id="tm-liquid-shape"><path ref={pathRef} d="M0 0h0v0H0z" /></clipPath>
         </defs>
-        <g className="tm-hero-stripes" fill="#fff7d8">
+        <g className="tm-hero-stripes" fill="#f8f5d9">
           {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
         </g>
-        <g ref={fillRef} className="tm-liquid-stripes" fill="#ff604c" clipPath="url(#tm-liquid-shape)" opacity="0">
+        <g ref={fillRef} className="tm-liquid-stripes" fill="#ff624f" clipPath="url(#tm-liquid-shape)" opacity="0">
           {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
         </g>
         <use href="#tm-liquid-shape" fill="none" />
@@ -558,7 +561,7 @@ function OverviewDashboard({
 
   return (
     <div
-      className="overview-dashboard space-y-6"
+      className="overview-dashboard space-y-8"
       onPointerMove={(event) => {
         const bounds = event.currentTarget.getBoundingClientRect()
         event.currentTarget.style.setProperty('--cursor-x', `${event.clientX - bounds.left}px`)
@@ -566,7 +569,7 @@ function OverviewDashboard({
       }}
     >
       {/* Live Backend & WatchService Stream Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#24484b]">
+      <div className="tm-overview-status flex flex-wrap items-center justify-between gap-3 text-sm text-[#24484b]">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2">
             <span
@@ -620,7 +623,7 @@ function OverviewDashboard({
       )}
 
       {/* 8 Real Backend KPI Tiles */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="tm-metric-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {kpiCards.map((card) => {
           const Icon = card.icon
           return (
@@ -637,7 +640,7 @@ function OverviewDashboard({
                 onClick={() => onNavigate(card.targetTab)}
                 className="w-full h-full text-left cursor-pointer focus:outline-none group"
               >
-                <GlassCard className="p-5 h-full transition-transform duration-150 group-hover:-translate-y-0.5">
+                <GlassCard className="tm-metric-panel p-5 h-full transition-transform duration-150 group-hover:-translate-y-0.5">
                   <Magnetic
                     intensity={0.07}
                     springOptions={kpiSpring}
@@ -1029,9 +1032,9 @@ export default function App() {
     : currentTab.status
 
   return (
-    <div className="tm-shell min-h-screen bg-[#e4eff0] text-[#132a2c] flex flex-col md:flex-row">
+      <div className="tm-shell min-h-screen bg-[#e4eff0] text-[#132a2c] flex flex-col md:flex-row">
       {/* Mobile Header Bar */}
-      <div className="md:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between bg-[#659da0] border-b border-white/25">
+      <div className="tm-mobile-header md:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between bg-[#659da0] border-b border-white/25">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 border border-white/40 text-white">
             <Shield className="h-4 w-4 stroke-[1.75]" />
@@ -1145,16 +1148,23 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 md:pl-64 min-h-screen">
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12 py-7 sm:py-9 space-y-6">
+        <div key={activeTab} className="tm-page-content max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12 py-7 sm:py-9 space-y-6">
           <header className={`tm-page-header flex items-start justify-between gap-4${activeTab === 'overview' ? ' tm-overview-page-header' : ''}`}>
             {activeTab === 'overview' && <LiquidStripeHero />}
-            <div>
+            <div className="tm-page-copy">
               <h4 className="font-heading font-bold tracking-tight text-[#132a2c]">
                 {currentTab.label}
               </h4>
               <p className="mt-1 text-base text-[#24484b]">
                 {currentTab.subtitle}
               </p>
+              {activeTab === 'overview' && (
+                <div className="tm-hero-meta" aria-label="Integrity controls">
+                  <span>SHA-256 / MERKLE</span>
+                  <span>RSA-2048 / SIGNATURE</span>
+                  <span>PSI / DRIFT</span>
+                </div>
+              )}
             </div>
             {headerStatus && <StatusBadge status={headerStatus} />}
           </header>

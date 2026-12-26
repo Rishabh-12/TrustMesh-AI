@@ -608,7 +608,7 @@ export default function DatasetIntegrityView({ onDataChanged }) {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="tm-module-view space-y-6">
       {/* Register or Verify Dataset Panel */}
       <div ref={formPanelRef} className="scroll-mt-6">
         <GlassCard

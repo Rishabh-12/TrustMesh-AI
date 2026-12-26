@@ -123,7 +123,7 @@ export default function IncidentManagementView({ onIncidentUpdated }) {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="tm-module-view space-y-6">
       <div className="clay-surface rounded-2xl px-5 py-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
