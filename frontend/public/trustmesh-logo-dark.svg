@@ -5,15 +5,15 @@
     @keyframes verify-pulse { 0%,100% { transform: scale(1); opacity: 1; } 45% { transform: scale(1.3); opacity: .75; } }
     @media (prefers-reduced-motion: reduce) { svg:hover .verify { animation: none; } }
   </style>
-  <g stroke="#F8F5D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#F7F1D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M10 14h44M32 14v38M10 14v18l22 20 22-20V14M10 32h44" />
   </g>
-  <g fill="#111D46" stroke="#F8F5D9" stroke-width="2.5">
+  <g fill="#111D46" stroke="#F7F1D8" stroke-width="2.5">
     <circle cx="10" cy="14" r="3.5"/><circle cx="54" cy="14" r="3.5"/>
     <circle cx="10" cy="32" r="3.5"/><circle cx="54" cy="32" r="3.5"/>
     <circle cx="32" cy="52" r="3.5"/>
   </g>
-  <circle class="verify" cx="32" cy="32" r="6.2" fill="#FF624F" stroke="#111D46" stroke-width="2.5"/>
-  <text x="76" y="31" fill="#F8F5D9" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">TRUSTMESH</text>
-  <text x="77" y="49" fill="#FF624F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2.4">AI  /  INTEGRITY SYSTEMS</text>
+  <circle class="verify" cx="32" cy="32" r="6.2" fill="#F17832" stroke="#111D46" stroke-width="2.5"/>
+  <text x="76" y="31" fill="#F7F1D8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">TRUSTMESH</text>
+  <text x="77" y="49" fill="#F17832" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2.4">AI  /  INTEGRITY SYSTEMS</text>
 </svg>

@@ -560,9 +560,48 @@ function OverviewDashboard({
   const kpiCards = buildKpiCards(summary)
   const healthMetrics = buildHealthMetrics(summary)
   const kpiSpring = { bounce: 0.1 }
+  const revealRootRef = useRef(null)
+  const [previewLoading, setPreviewLoading] = useState(preview)
+
+  useEffect(() => {
+    if (!preview) {
+      setPreviewLoading(false)
+      return undefined
+    }
+    const timer = window.setTimeout(() => setPreviewLoading(false), 900)
+    return () => window.clearTimeout(timer)
+  }, [preview])
+
+  useEffect(() => {
+    const root = revealRootRef.current
+    if (!root) return undefined
+    const targets = [...root.querySelectorAll('[data-reveal]')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => { target.dataset.revealState = 'visible' })
+      return undefined
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.dataset.revealState = 'visible'
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+    targets.forEach((target, index) => {
+      if (target.dataset.revealState === 'visible') return
+      target.dataset.revealState = 'hidden'
+      target.style.setProperty('--reveal-delay', String(Math.min(index % 5, 4) * 65) + 'ms')
+      observer.observe(target)
+    })
+    return () => observer.disconnect()
+  }, [summary])
+
+  const showLoadingText = isLoading || previewLoading
 
   return (
     <div
+      ref={revealRootRef}
       className="overview-dashboard space-y-8"
       onPointerMove={(event) => {
         const bounds = event.currentTarget.getBoundingClientRect()
@@ -571,14 +610,10 @@ function OverviewDashboard({
       }}
     >
       {/* Live Backend & WatchService Stream Bar */}
-      <div className="tm-overview-status flex flex-wrap items-center justify-between gap-3 text-sm text-[#24484b]">
+      <div data-reveal className="tm-overview-status flex flex-wrap items-center justify-between gap-3 text-sm text-[#24484b]">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2">
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                backendError ? 'bg-[#B63E3A]' : 'bg-[#1D6B52]'
-              }`}
-            />
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: preview ? 'var(--tm-coral)' : backendError ? 'var(--tm-red)' : 'var(--tm-green)' }} />
             <span className="font-bold text-[#132a2c]">
               {preview
                 ? 'Local Design Preview · No Session'
@@ -618,8 +653,17 @@ function OverviewDashboard({
         </MagneticButton>
       </div>
 
+      {showLoadingText && (
+        <div className="tm-loading-note" role="status" aria-live="polite">
+          <span className="tm-loading-indicator" aria-hidden="true" />
+          <span>Loading live integrity signals</span>
+          <span className="tm-loading-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+        </div>
+      )}
+
       {backendError && (
         <div
+          data-reveal
           role="alert"
           className="rounded-2xl border border-[#EAA3A1] bg-[#FDF1F0] px-4 py-3 text-xs font-semibold text-[#B63E3A] flex items-center gap-2"
         >
@@ -630,7 +674,7 @@ function OverviewDashboard({
 
       {/* 8 Real Backend KPI Tiles */}
       <div className="tm-metric-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        {kpiCards.map((card) => {
+        {kpiCards.map((card, index) => {
           const Icon = card.icon
           return (
             <Magnetic
@@ -643,6 +687,8 @@ function OverviewDashboard({
             >
               <button
                 type="button"
+                data-reveal
+                style={{ '--reveal-delay': String(Math.min(index, 5) * 55) + 'ms' }}
                 onClick={() => onNavigate(card.targetTab)}
                 className="w-full h-full text-left cursor-pointer focus:outline-none group"
               >
@@ -661,7 +707,7 @@ function OverviewDashboard({
                         <Icon className="h-4 w-4 stroke-[1.75]" />
                       </div>
                     </div>
-                    <div className="mt-3 text-2xl font-bold font-mono tracking-tight text-[#132a2c]">
+                    <div className="tm-metric-value mt-3 text-2xl font-bold font-mono tracking-tight text-[#132a2c]">
                       {card.value}
                     </div>
                     <div className="mt-2 text-xs">{card.meta}</div>
@@ -676,6 +722,7 @@ function OverviewDashboard({
       {/* Verification History Graph & Model Integrity Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-[12fr_8fr] gap-6 items-start">
         <GlassCard
+          reveal
           title="Verification History Graph"
           subtitle="Matches vs. integrity mismatches across dataset, model, and WatchService checks"
         >
@@ -683,6 +730,7 @@ function OverviewDashboard({
         </GlassCard>
 
         <GlassCard
+          reveal
           title="Model Integrity Trends"
           subtitle="Per-model verification ratio and current approval posture"
         >
@@ -740,6 +788,7 @@ function OverviewDashboard({
       {/* Live WatchService Monitoring Status & Recent Activity Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <GlassCard
+          reveal
           title="Live Monitoring Status (WatchService)"
           subtitle="Real-time filesystem monitors guarding registered model directories"
           action={
@@ -789,6 +838,7 @@ function OverviewDashboard({
         </GlassCard>
 
         <GlassCard
+          reveal
           title="Recent Activity Timeline"
           subtitle="Chronological stream of verifications, WatchService events, and incidents"
         >
@@ -835,6 +885,7 @@ function OverviewDashboard({
       {/* Bottom 65% / 35% Two-Column Split: Recent Incidents + Pipeline Scorecard */}
       <div className="grid grid-cols-1 lg:grid-cols-[13fr_7fr] gap-6 items-start">
         <GlassCard
+          reveal
           title="Recent Security & Drift Incidents"
           subtitle="Clear separation between integrity mismatches and statistical inference drift"
           action={
@@ -865,6 +916,7 @@ function OverviewDashboard({
         </GlassCard>
 
         <GlassCard
+          reveal
           title="Pipeline Integrity Scorecard"
           subtitle="Calculated from live PostgreSQL/H2 verification records"
         >
@@ -1113,8 +1165,7 @@ export default function App() {
         {/* Tenant Organization & User Profile Footer */}
         {isDesignPreview ? (
           <div className="tm-preview-account">
-            <span>LOCAL DESIGN PREVIEW</span>
-            <small>Sign-in is not required to inspect this screen.</small>
+            <span>PREVIEW ONLY</span>
           </div>
         ) : (
           <div className="px-4 py-4 border-t border-white/20 space-y-3 bg-[#578c8f]/45">

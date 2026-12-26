@@ -4,11 +4,12 @@ export default function GlassCard({
   action,
   className = '',
   children,
+  reveal = false,
 }) {
   const hasHeader = Boolean(title || subtitle || action)
 
   return (
-    <section className={`clay-surface rounded-2xl p-6 ${className}`.trim()}>
+    <section data-reveal={reveal ? '' : undefined} className={`${reveal ? 'tm-reveal ' : ''}clay-surface rounded-2xl p-6 ${className}`.trim()}>
       {hasHeader && (
         <header className="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-[#132a2c]/12">
           <div className="min-w-0">
