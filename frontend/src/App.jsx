@@ -972,8 +972,9 @@ function OverviewDashboard({
 export default function App() {
   const { user, token, isAuthenticated, logout } = useAuth()
   const isDesignPreview =
-    import.meta.env.DEV &&
-    new URLSearchParams(window.location.search).get('preview') === 'overview'
+    import.meta.env.VITE_DESIGN_PREVIEW === 'true' ||
+    (import.meta.env.DEV &&
+      new URLSearchParams(window.location.search).get('preview') === 'overview')
   const [activeTab, setActiveTab] = useState('overview')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [summary, setSummary] = useState(EMPTY_SUMMARY)
