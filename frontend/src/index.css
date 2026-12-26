@@ -455,3 +455,46 @@
   border-color: var(--tm-coral) !important;
   box-shadow: 0 0 0 3px rgb(229 83 74 / 18%) !important;
 }
+
+/* Warm orange-red fills bring the framed surfaces forward while keeping contrast calm. */
+:root {
+  --tm-box-fill: #4a2935;
+  --tm-box-fill-raised: #56303a;
+  --tm-box-fill-soft: #3d2838;
+}
+.tm-shell .tm-page-header:not(.tm-overview-page-header) {
+  background: linear-gradient(135deg, var(--tm-box-fill-raised), var(--tm-box-fill-soft)) !important;
+}
+.tm-shell .tm-overview-page-header {
+  background-color: var(--tm-box-fill-raised) !important;
+  background-image: linear-gradient(rgb(247 241 216 / 7%) 1px, transparent 1px), linear-gradient(90deg, rgb(247 241 216 / 7%) 1px, transparent 1px) !important;
+}
+.tm-shell .clay-surface,
+.tm-auth-shell > div,
+.tm-auth-shell .clay-surface,
+.tm-auth-brand {
+  background: linear-gradient(145deg, var(--tm-box-fill-raised), var(--tm-box-fill)) !important;
+}
+.tm-shell .clay-surface [class*="bg-[#e6f2f3]"],
+.tm-shell .clay-surface [class*="bg-white"],
+.tm-shell [class*="bg-[#FDF1F0]"],
+.tm-shell [class*="bg-[#fff8dd]"],
+.tm-auth-shell [class*="bg-[#e6f2f3]"],
+.tm-auth-brand [class*="bg-white/"] {
+  background: var(--tm-box-fill-soft) !important;
+}
+.tm-metric-grid .tm-metric-panel,
+.tm-metric-grid > div:nth-child(-n+4) .tm-metric-panel {
+  background: linear-gradient(145deg, var(--tm-box-fill-raised), var(--tm-box-fill)) !important;
+}
+.tm-metric-grid > div > button:hover .tm-metric-panel,
+.tm-shell .clay-surface:hover {
+  background: linear-gradient(145deg, #63333d, #4b2a3a) !important;
+}
+.tm-shell input, .tm-shell select, .tm-shell textarea,
+.tm-auth-shell .clay-input,
+.tm-copilot-panel input {
+  background: #382431 !important;
+}
+.tm-shell input::placeholder, .tm-shell textarea::placeholder,
+.tm-auth-shell .clay-input::placeholder { color: rgb(247 241 216 / 64%) !important; }
