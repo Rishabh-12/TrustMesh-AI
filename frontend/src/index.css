@@ -429,3 +429,29 @@
 
 .tm-shell .clay-surface [class*="bg-[#e6f2f3]"] { background-color: var(--tm-panel-muted) !important; color: var(--tm-muted) !important; }
 .tm-page-header:not(.tm-overview-page-header) h4 { line-height: 1.06 !important; letter-spacing: -.035em !important; }
+
+/* Red outlines unify the major cards and framed panels across the product. */
+.tm-shell .tm-page-header,
+.tm-shell .clay-surface,
+.tm-auth-shell > div,
+.tm-auth-shell .clay-surface,
+.tm-auth-brand {
+  border-color: rgb(229 83 74 / 58%) !important;
+}
+.tm-shell .tm-overview-page-header { border-color: var(--tm-coral) !important; }
+.tm-shell .clay-surface [class*="border-white/"],
+.tm-shell [class*="border-white/"],
+.tm-auth-shell [class*="border-white/"] {
+  border-color: rgb(229 83 74 / 34%) !important;
+}
+.tm-metric-grid { border-color: rgb(229 83 74 / 54%) !important; background: rgb(229 83 74 / 54%) !important; }
+.tm-shell .clay-surface:hover { border-color: rgb(229 83 74 / 82%) !important; }
+.tm-shell input, .tm-shell select, .tm-shell textarea,
+.tm-auth-shell .clay-input {
+  border-color: rgb(229 83 74 / 42%) !important;
+}
+.tm-shell input:focus, .tm-shell select:focus, .tm-shell textarea:focus,
+.tm-auth-shell .clay-input:focus {
+  border-color: var(--tm-coral) !important;
+  box-shadow: 0 0 0 3px rgb(229 83 74 / 18%) !important;
+}
