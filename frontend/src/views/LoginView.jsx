@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Building2, KeyRound, Lock, Mail, Shield, User } from 'lucide-react'
+import { Building2, KeyRound, Lock, Mail, User } from 'lucide-react'
+import BrandLogo from '../components/BrandLogo'
 import { useAuth } from '../context/useAuth'
 import { MagneticButton } from '@/components/core/magnetic'
 
@@ -48,19 +49,7 @@ export default function LoginView() {
         {/* Left Brand & Multi-Tenant Overview Rail */}
         <div className="tm-auth-brand rounded-2xl bg-[#659da0] border border-white/35 shadow-[0_14px_32px_-8px_rgba(35,68,70,0.28)] p-7 flex flex-col justify-between text-white">
           <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 border border-white/40 text-white">
-                <Shield className="h-5 w-5 stroke-[1.75]" />
-              </div>
-              <div>
-                <p className="text-sm font-bold tracking-[0.18em] uppercase">
-                  TRUSTMESH AI
-                </p>
-                <p className="text-xs text-[#e6f2f3]">
-                  Data, Model &amp; Inference Integrity Platform
-                </p>
-              </div>
-            </div>
+            <p className="tm-auth-kicker">SECURE AI INFRASTRUCTURE</p>
 
             <div className="space-y-3">
               <h2 className="text-2xl font-bold tracking-tight leading-snug text-white">
@@ -87,6 +76,7 @@ export default function LoginView() {
         {/* Right Glass-Clay Sign In / Register Card */}
         <div className="clay-surface rounded-2xl p-7 flex flex-col justify-between">
           <div>
+            <BrandLogo variant="primary" className="tm-auth-form-logo" />
             {/* Mode Toggle Tabs */}
             <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#e6f2f3]/65 border border-white/60 p-1.5 mb-6">
               <button
@@ -121,7 +111,9 @@ export default function LoginView() {
               </button>
             </div>
 
-            <div className="mb-5">
+            <div className="mb-5 flex items-start gap-3">
+              <BrandLogo variant="mono" className="tm-auth-mono-mark" alt="" />
+              <div className="min-w-0">
               <h3 className="text-xl font-bold text-[#132a2c]">
                 {mode === 'login'
                   ? 'Sign in to your workspace'
@@ -132,6 +124,7 @@ export default function LoginView() {
                   ? 'Enter your company email or choose a quick demo persona.'
                   : 'Generates a dedicated RSA-2048 keypair and ORG_ADMIN account.'}
               </p>
+              </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">

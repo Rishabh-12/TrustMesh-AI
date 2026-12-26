@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import GlassCard from './components/GlassCard'
+import BrandLogo from './components/BrandLogo'
 import StatusBadge from './components/StatusBadge'
 import { Magnetic, MagneticButton } from '@/components/core/magnetic'
 import { getDashboardSummary } from './api/trustmeshApi'
@@ -1035,14 +1036,7 @@ export default function App() {
       <div className="tm-shell min-h-screen bg-[#e4eff0] text-[#132a2c] flex flex-col md:flex-row">
       {/* Mobile Header Bar */}
       <div className="tm-mobile-header md:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between bg-[#659da0] border-b border-white/25">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 border border-white/40 text-white">
-            <Shield className="h-4 w-4 stroke-[1.75]" />
-          </div>
-          <span className="text-sm font-bold tracking-[0.18em] text-white uppercase">
-            TRUSTMESH AI
-          </span>
-        </div>
+        <div className="flex items-center"><BrandLogo variant="compact" className="tm-mobile-brand-logo" /></div>
         <button
           type="button"
           onClick={() => setMobileNavOpen((prev) => !prev)}
@@ -1069,14 +1063,7 @@ export default function App() {
         }`}
       >
         {/* Minimal Logo Header */}
-        <div className="h-16 px-5 flex items-center gap-3 border-b border-white/20">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 border border-white/40 text-white">
-            <Shield className="h-4 w-4 stroke-[1.75]" />
-          </div>
-          <span className="text-sm font-bold tracking-[0.18em] text-white uppercase">
-            TRUSTMESH AI
-          </span>
-        </div>
+        <div className="h-16 px-5 flex items-center border-b border-white/20"><BrandLogo variant="dark" className="tm-rail-brand-logo" /></div>
 
         {/* Navigation Links */}
         <nav className="flex-1 px-3.5 py-5 space-y-2" aria-label="Primary">
