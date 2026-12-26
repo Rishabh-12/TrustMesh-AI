@@ -16,19 +16,19 @@
 }
 
 :root {
-  color-scheme: light;
-  --tm-ink: #111d46;
-  --tm-paper: #f5f1e4;
-  --tm-panel: #fffdf7;
-  --tm-panel-muted: #eee9d9;
-  --tm-muted: #6f7379;
-  --tm-line: #d8d1bf;
-  --tm-navy: #111d46;
-  --tm-blue: #111d46;
-  --tm-coral: #f17832;
+  color-scheme: dark;
+  --tm-ink: #f7f1d8;
+  --tm-paper: #0e1839;
+  --tm-panel: #16244a;
+  --tm-panel-muted: #1c2d58;
+  --tm-muted: #c0c3bc;
+  --tm-line: #34436a;
+  --tm-navy: #0b1433;
+  --tm-blue: #0b1433;
+  --tm-coral: #e5534a;
   --tm-cream: #f7f1d8;
-  --tm-green: #287557;
-  --tm-red: #b52e27;
+  --tm-green: #80c69e;
+  --tm-red: #ff847d;
 }
 
 @layer base {
@@ -343,7 +343,7 @@
 .tm-preview-account small { color: rgb(247 241 216 / 70%); font: 400 .68rem/1.45 Inter, sans-serif; letter-spacing: 0; }
 
 /* Scroll reveals, live figures and the warm orange / cream / navy dashboard accents. */
-.tm-preview-note { border-color: #e2a14f; color: var(--tm-navy); background: var(--tm-cream); }
+.tm-preview-note { border-color: #e5534a; color: var(--tm-navy); background: var(--tm-cream); }
 .tm-metric-grid .tm-metric-panel { position: relative; overflow: hidden; }
 .tm-metric-grid > div:nth-child(-n+4) .tm-metric-panel { background: #fff8e8 !important; }
 .tm-metric-grid > div:nth-child(-n+4) .tm-metric-panel::before { position: absolute; inset: 0 0 auto; height: 3px; background: var(--tm-coral); content: ''; }
@@ -368,3 +368,64 @@
 @keyframes tm-loader-pulse { 0%,100% { transform: scale(.82); opacity: .7; } 50% { transform: scale(1.25); opacity: 1; } }
 @keyframes tm-dot-bounce { 0%,60%,100% { opacity: .32; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { [data-reveal-state='hidden'], [data-reveal-state='visible'] { opacity: 1; transform: none; animation: none; } .tm-page-copy h4, .tm-page-copy > p, .tm-hero-meta, .tm-loading-indicator, .tm-loading-dots i, .tm-metric-value { animation: none !important; } }
+\n/* Navy, cream and red are shared across every authenticated and public screen. */
+.tm-shell > main { border-color: var(--tm-line); background: var(--tm-paper) !important; }
+.tm-page-header:not(.tm-overview-page-header) { border-color: var(--tm-line); background: var(--tm-panel); }
+.tm-page-header p { color: var(--tm-muted) !important; font-size: .88rem !important; line-height: 1.7 !important; }
+.tm-page-header:not(.tm-overview-page-header) { min-height: clamp(220px, 27vh, 310px); margin-bottom: 42px; padding-bottom: 42px; }
+.tm-page-header h1, .tm-page-header h2, .tm-page-header h3, .tm-page-header h4 { font-size: clamp(2.75rem, 5.6vw, 6.25rem) !important; line-height: 1.04 !important; letter-spacing: -.035em !important; }
+.tm-overview-page-header { min-height: clamp(340px, 44vh, 500px); padding-bottom: 42px; }
+.tm-overview-page-header .tm-page-copy { max-width: 52%; }
+.tm-overview-page-header .tm-page-copy h4 { font-size: clamp(3rem, 5.8vw, 6.25rem) !important; line-height: 1.04 !important; letter-spacing: -.035em !important; }
+.tm-overview-page-header .tm-page-copy p { margin-top: 22px !important; max-width: 44ch; line-height: 1.7 !important; }
+.tm-shell .clay-surface { background: var(--tm-panel) !important; color: var(--tm-ink) !important; }
+.tm-shell .clay-surface h1, .tm-shell .clay-surface h2, .tm-shell .clay-surface h3, .tm-shell .clay-surface h4, .tm-shell .clay-surface h5 { color: var(--tm-ink) !important; }
+.tm-shell .clay-surface p, .tm-shell [class*="text-[#24484b]"] { color: var(--tm-muted) !important; }
+.tm-shell [class*="bg-white"] { background-color: var(--tm-panel-muted) !important; }
+.tm-shell [class*="bg-[#e6f2f3]"] { background-color: var(--tm-panel-muted) !important; }
+.tm-shell [class*="border-white/"] { border-color: var(--tm-line) !important; }
+.tm-shell [class*="text-[#132a2c]"] { color: var(--tm-ink) !important; }
+.tm-shell table th { color: var(--tm-muted) !important; }
+.tm-shell table tbody tr:hover { background: #1d2c56 !important; }
+.tm-shell input, .tm-shell select, .tm-shell textarea { border-color: var(--tm-line) !important; background: #0b1433 !important; color: var(--tm-ink) !important; }
+.tm-shell input::placeholder, .tm-shell textarea::placeholder { color: #aaa995 !important; }
+.tm-shell button.clay-button { border-color: var(--tm-coral) !important; background: var(--tm-coral) !important; color: var(--tm-cream) !important; }
+.tm-shell button.clay-button:hover:not(:disabled) { border-color: var(--tm-cream) !important; background: var(--tm-cream) !important; color: var(--tm-navy) !important; }
+.tm-metric-grid { border-color: var(--tm-line); background: var(--tm-line); }
+.tm-metric-grid .tm-metric-panel { background: var(--tm-panel) !important; }
+.tm-metric-grid > div:nth-child(-n+4) .tm-metric-panel { background: #1a2852 !important; }
+.tm-metric-grid > div > button:hover .tm-metric-panel { background: #202f59 !important; }
+.tm-metric-panel > div > div:first-child > span { color: var(--tm-muted) !important; }
+.tm-auth-shell { background: #0b1433 !important; color: var(--tm-ink) !important; }
+.tm-auth-shell > div { border-color: var(--tm-line); background: var(--tm-navy); }
+.tm-auth-brand { border-color: var(--tm-line) !important; background: #111d46 !important; }
+.tm-auth-brand h2 { color: var(--tm-cream) !important; }
+.tm-auth-shell .clay-surface { border-color: var(--tm-line) !important; background: var(--tm-panel) !important; color: var(--tm-ink) !important; }
+.tm-auth-shell .clay-input { border-color: var(--tm-line) !important; background: #0b1433 !important; color: var(--tm-cream) !important; }
+.tm-auth-shell .clay-input::placeholder { color: #aaa995 !important; }
+.tm-auth-shell [class*="text-[#132a2c]"] { color: var(--tm-cream) !important; }
+.tm-auth-shell [class*="text-[#24484b]"] { color: var(--tm-muted) !important; }
+.tm-auth-shell [class*="bg-[#e6f2f3]"], .tm-auth-brand [class*="bg-white/"] { background-color: var(--tm-panel-muted) !important; }
+.tm-auth-shell button[class*="bg-[#1D6B52]"] { border-color: var(--tm-coral) !important; background: var(--tm-coral) !important; color: var(--tm-cream) !important; }
+.tm-auth-shell button[class*="bg-[#1D6B52]"]:hover { border-color: var(--tm-cream) !important; background: var(--tm-cream) !important; color: var(--tm-navy) !important; }
+.tm-auth-form-logo { width: min(230px, 100%); margin-bottom: 30px; }
+.tm-preview-note { border-color: var(--tm-coral); color: var(--tm-cream); background: #182650; }
+@media (max-width: 767px) {
+  .tm-page-header:not(.tm-overview-page-header) { min-height: 190px; margin-bottom: 28px; padding-bottom: 28px; }
+  .tm-page-header h4 { font-size: clamp(2.2rem, 10vw, 3.7rem) !important; line-height: 1.08 !important; letter-spacing: -.025em !important; }
+  .tm-overview-page-header .tm-page-copy { max-width: 100%; }
+  .tm-overview-page-header .tm-page-copy h4 { font-size: clamp(2.75rem, 13vw, 4.6rem) !important; line-height: 1.06 !important; letter-spacing: -.025em !important; }
+}
+
+.tm-shell .clay-surface > header { padding-bottom: 20px !important; margin-bottom: 20px !important; }
+.tm-shell .clay-surface > header h5 { font-size: .92rem !important; line-height: 1.45 !important; letter-spacing: .035em !important; }
+.tm-shell .clay-surface > header p { margin-top: 8px !important; line-height: 1.6 !important; }
+.tm-shell [class*="bg-[#FDF1F0]"], .tm-shell [class*="bg-[#fff8dd]"] { background-color: #30243f !important; }
+.tm-shell [class*="text-white"] { color: var(--tm-cream) !important; }
+.tm-auth-shell h3 + p { margin-top: 10px !important; line-height: 1.65 !important; }
+.tm-auth-shell .clay-button { border-color: var(--tm-coral) !important; background: var(--tm-coral) !important; color: var(--tm-cream) !important; }
+.tm-auth-shell .clay-button:hover:not(:disabled) { border-color: var(--tm-cream) !important; background: var(--tm-cream) !important; color: var(--tm-navy) !important; }
+.tm-auth-shell [class*="border-white/"] { border-color: var(--tm-line) !important; }
+
+.tm-shell .clay-surface [class*="bg-[#e6f2f3]"] { background-color: var(--tm-panel-muted) !important; color: var(--tm-muted) !important; }
+.tm-page-header:not(.tm-overview-page-header) h4 { line-height: 1.06 !important; letter-spacing: -.035em !important; }

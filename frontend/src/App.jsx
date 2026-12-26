@@ -216,7 +216,7 @@ function LiquidStripeHero() {
         <g className="tm-hero-stripes" fill="#f8f5d9">
           {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
         </g>
-        <g ref={fillRef} className="tm-liquid-stripes" fill="#ff624f" clipPath="url(#tm-liquid-shape)" opacity="0">
+        <g ref={fillRef} className="tm-liquid-stripes" fill="#E5534A" clipPath="url(#tm-liquid-shape)" opacity="0">
           {HERO_STRIPES.map((stripe, index) => <path d={stripe} key={index} />)}
         </g>
         <use href="#tm-liquid-shape" fill="none" />

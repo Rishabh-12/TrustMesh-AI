@@ -76,7 +76,7 @@ export default function LoginView() {
         {/* Right Glass-Clay Sign In / Register Card */}
         <div className="clay-surface rounded-2xl p-7 flex flex-col justify-between">
           <div>
-            <BrandLogo variant="primary" className="tm-auth-form-logo" />
+            <BrandLogo variant="dark" className="tm-auth-form-logo" />
             {/* Mode Toggle Tabs */}
             <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#e6f2f3]/65 border border-white/60 p-1.5 mb-6">
               <button
