@@ -1,0 +1,45 @@
+# Node / Frontend
+node_modules/
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+
+# Java / Maven / Spring Boot
+target/
+**/target/
+*.jar
+*.war
+*.log
+
+# Persistent Local H2 Database Files
+database/*.db
+database/*.trace.db
+backend/data/
+
+# Python Agent Service
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & Editor Files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+**/.vscode/
+*.swp
+*.swo
+
+# Environment Files (never commit API keys or secrets)
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+**/.env.*.local

@@ -1,0 +1,13 @@
+{
+  "name": "trustmesh-ai",
+  "private": true,
+  "description": "Cross-platform root scripts for TrustMesh AI (macOS, Linux, Windows)",
+  "scripts": {
+    "agent": "node scripts/run.mjs agent",
+    "backend": "node scripts/run.mjs backend",
+    "frontend": "node scripts/run.mjs frontend",
+    "start": "node scripts/run.mjs frontend",
+    "build:jar": "node scripts/run.mjs build:jar",
+    "test": "node scripts/run.mjs test"
+  }
+}
